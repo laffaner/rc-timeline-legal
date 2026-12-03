@@ -18,7 +18,8 @@
   var type = params['type'];
 
   // Account is already confirmed by Supabase before this redirect fires.
-  // We just need to get the session tokens into the app.
+  // The tokens are read only to choose between the confirmed and error states:
+  // the app is opened without the session (laffaner/care-timeline-app#477).
   if (!accessToken || !refreshToken || type !== 'signup') {
     show('state-error');
     return;
@@ -26,7 +27,7 @@
 
   var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   if (isIOS) {
-    var appUrl = 'rctimeline://confirm' + window.location.hash;
+    var appUrl = 'rctimeline://email-confirmed';
     window.location.href = appUrl;
     // WKWebView (Mail on iPad) blocks programmatic navigation silently,
     // so fall back to an explicit tap-to-open link after 600ms.
